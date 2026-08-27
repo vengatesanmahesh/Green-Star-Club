@@ -1,477 +1,71 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Green Star Club · task board</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
-    }
-    body {
-      margin: 0;
-      background: #e3f1e3;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-    }
-    .app-wrapper {
-      max-width: 1000px;
-      width: 100%;
-      background: #f8fff8;
-      box-shadow: 0 10px 30px rgba(0, 50, 0, 0.1);
-      min-height: 100vh;
-    }
-    header {
-      background: #0f5c2e;
-      color: white;
-      padding: 22px 24px;
-      text-align: center;
-      border-bottom: 5px solid #8bc34a;
-    }
-    header h1 {
-      margin: 0;
-      font-size: 2.3rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-    }
-    header p {
-      margin: 10px 0 0;
-      font-size: 1.2rem;
-      opacity: 0.9;
-    }
-    .container {
-      padding: 24px 26px;
-    }
-    .card {
-      background: white;
-      padding: 22px 26px;
-      margin: 24px 0;
-      border-radius: 32px;
-      box-shadow: 0 8px 20px rgba(20, 80, 30, 0.08);
-      border: 1px solid #c8e6c9;
-      transition: all 0.15s;
-    }
-    .card:hover {
-      box-shadow: 0 12px 24px rgba(30, 90, 30, 0.12);
-    }
-    input {
-      padding: 14px 22px;
-      font-size: 1rem;
-      border: 2px solid #b9dfb9;
-      border-radius: 60px;
-      width: 70%;
-      max-width: 280px;
-      margin-right: 12px;
-      outline: none;
-      background: #fafffa;
-    }
-    input:focus {
-      border-color: #1e7f3f;
-    }
-    button {
-      background: #1e7f3f;
-      color: white;
-      border: none;
-      padding: 14px 28px;
-      font-size: 1rem;
-      font-weight: 600;
-      border-radius: 60px;
-      cursor: pointer;
-      box-shadow: 0 4px 10px rgba(0, 50, 0, 0.2);
-      transition: 0.15s;
-      border: 1px solid #5faf6f;
-      margin: 6px 8px 6px 0;
-    }
-    button:hover {
-      background: #0f642b;
-      transform: translateY(-2px);
-      box-shadow: 0 8px 16px rgba(0, 70, 0, 0.2);
-    }
-    button.small {
-      padding: 8px 16px;
-      font-size: 0.9rem;
-      background: #2b6b3b;
-    }
-    .points-badge {
-      font-size: 46px;
-      font-weight: 800;
-      color: #0f5c2e;
-      background: #e2f3df;
-      display: inline-block;
-      padding: 12px 48px;
-      border-radius: 80px;
-      margin: 10px 0;
-      border: 3px dashed #6bb86b;
-    }
-    /* task grid */
-    .mission-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 16px;
-      margin: 20px 0 10px;
-    }
-    .task-item {
-      background: #f1fcf1;
-      border-radius: 28px;
-      padding: 18px 15px;
-      border: 2px solid #b2d8b2;
-      box-shadow: 0 3px 8px rgba(0,40,0,0.05);
-      transition: 0.1s;
-      display: flex;
-      flex-direction: column;
-    }
-    .task-item.completed {
-      background: #d4eed4;
-      border-color: #0f7b3a;
-      opacity: 0.95;
-      order: -1;
-    }
-    .task-header {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-    .task-icon {
-      font-size: 2rem;
-      background: white;
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 2px solid #6da56d;
-    }
-    .task-title {
-      font-weight: 700;
-      font-size: 1.2rem;
-      color: #154f23;
-      line-height: 1.2;
-    }
-    .task-desc {
-      color: #2f5737;
-      margin: 8px 0 15px;
-      font-size: 0.9rem;
-      padding-left: 6px;
-    }
-    .task-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: auto;
-    }
-    .task-points {
-      background: #276b37;
-      color: white;
-      padding: 4px 16px;
-      border-radius: 40px;
-      font-weight: 600;
-      font-size: 0.9rem;
-    }
-    .complete-btn {
-      background: #427e4a;
-      padding: 8px 16px;
-      border-radius: 40px;
-      font-size: 0.8rem;
-      font-weight: 600;
-      border: none;
-      color: white;
-      cursor: pointer;
-      box-shadow: none;
-    }
-    .complete-btn.completed {
-      background: #9bc09b;
-      color: #1e4623;
-      cursor: default;
-      box-shadow: inset 0 1px 4px rgba(0,0,0,0.1);
-    }
-    .activity {
-      background: #e1f5e6;
-      padding: 14px 18px;
-      margin: 12px 0;
-      border-radius: 40px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-weight: 500;
-      border-left: 8px solid #0f5c2e;
-    }
-    #list:empty::before {
-      content: "✅ completed tasks appear here …";
-      color: #4b7b5e;
-      font-style: italic;
-      display: block;
-      padding: 20px;
-      background: #effaef;
-      border-radius: 50px;
-      text-align: center;
-    }
-    .challenge-card {
-      background: #d8f0d8;
-      border: 2px solid #2e7d4e;
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      justify-content: space-between;
-    }
-    .challenge-badge {
-      background: gold;
-      padding: 8px 28px;
-      border-radius: 40px;
-      font-weight: 700;
-      font-size: 1.6rem;
-    }
-    .footer-note {
-      text-align: center;
-      color: #386f44;
-      margin: 30px 0 10px;
-    }
-    @media (max-width: 600px) {
-      input { width: 100%; margin-bottom: 12px; }
-      button { width: 100%; }
-    }
-  </style>
-</head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Green Star Club | Learn. Act. Protect.</title>
+<style>
+:root{--green:#127a43;--ink:#163527;--lime:#b7e56d;--pale:#f4faef;--line:#d9e9da;--gold:#f3bd32;--shadow:0 16px 40px #16352716}*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:var(--pale)}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0;font-weight:700}.hidden{display:none!important}.eyebrow{color:var(--green);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.75rem}.brand{font-weight:900;letter-spacing:.04em}.leaf{color:var(--lime)}.btn{padding:.8rem 1.15rem;border-radius:12px;background:var(--green);color:white;box-shadow:0 6px 16px #127a4328}.btn:hover{transform:translateY(-2px);background:#0d6235}.btn.alt{background:white;color:var(--green);border:1px solid var(--line);box-shadow:none}.btn.gold{background:var(--gold);color:#3d2a00}.btn.small{padding:.5rem .75rem;font-size:.82rem}.landing{min-height:100vh;background:radial-gradient(circle at 90% 8%,#d9f5b6 0 10%,transparent 28%),linear-gradient(135deg,#fbfffa 0%,#eaf7e5 100%);padding:22px 5vw}.landing nav{display:flex;justify-content:space-between;align-items:center;gap:15px;max-width:1200px;margin:auto}.landing nav .actions{display:flex;gap:9px}.hero{max-width:1200px;margin:70px auto 40px;display:grid;grid-template-columns:1.15fr .85fr;gap:52px;align-items:center}.hero h1{font-size:clamp(3rem,7vw,6.2rem);line-height:.94;margin:12px 0}.hero p{font-size:1.18rem;line-height:1.7;color:#466252;max-width:650px}.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:27px}.hero-art{background:#167544;border-radius:38px;min-height:430px;color:white;padding:35px;position:relative;overflow:hidden;box-shadow:var(--shadow)}.hero-art:before,.hero-art:after{content:"";position:absolute;border-radius:50%;background:#72bc58}.hero-art:before{width:310px;height:310px;right:-90px;top:-80px;opacity:.5}.hero-art:after{width:220px;height:220px;left:-70px;bottom:-70px}.globe{position:relative;z-index:1;margin:40px auto;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 32% 27%,#dcf7c5 0 3%,#7fce72 4% 17%,#197d52 18% 48%,#115c3c 49%);box-shadow:inset -18px -20px #0c4c33,0 12px 30px #052a1c55}.hero-art p{position:relative;z-index:1;color:#eaffd4;font-size:1.1rem}.hero-stats{max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.hero-stats div,.card{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:20px;padding:20px}.hero-stats b{font-size:1.5rem;display:block}.auth{max-width:490px;margin:5vh auto;background:#fff;padding:34px;border-radius:24px;box-shadow:var(--shadow)}.auth h2{margin:.3rem 0}.auth label{display:block;font-size:.88rem;font-weight:700;margin:15px 0 6px}.auth input,.auth select,.auth textarea{width:100%;border:1px solid var(--line);border-radius:11px;padding:12px;background:#fbfefa;color:var(--ink)}.auth textarea{min-height:95px;resize:vertical}.auth .btn{width:100%;margin-top:18px}.form-note,.message{font-size:.86rem;color:#63806d;margin-top:12px}.message.error{color:#b3261e}.message.success{color:#137641}.back{background:none;color:var(--green);padding:0;margin-bottom:16px}.app{min-height:100vh}.topbar{height:74px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 26px;position:sticky;top:0;z-index:5}.topbar .student{font-size:.82rem;color:#66806f}.topbar .student b{color:var(--ink);display:block}.layout{display:flex}.sidebar{width:248px;flex:none;background:#0e3524;min-height:calc(100vh - 74px);padding:22px 12px;color:#dcefe0}.sidebar button{display:block;width:100%;text-align:left;padding:12px 15px;margin:3px 0;border-radius:10px;background:transparent;color:inherit}.sidebar button:hover,.sidebar button.active{color:#fff;background:#2b6e47}.main{width:calc(100% - 248px);padding:30px;max-width:1500px}.section{display:none}.section.active{display:block;animation:rise .25s ease}@keyframes rise{from{opacity:.3;transform:translateY(8px)}to{opacity:1;transform:none}.headline{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:23px}.headline h1{font-size:clamp(1.75rem,3vw,2.5rem);margin:5px 0}.headline p{color:#587261;margin:0}.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.stat{padding:19px;border-radius:18px;background:white;box-shadow:var(--shadow);border:1px solid var(--line)}.stat span{color:#637d6d;font-size:.86rem}.stat b{display:block;font-size:1.8rem;margin:7px 0}.stat i{font-style:normal;font-size:1.3rem}.home-grid{display:grid;grid-template-columns:1.3fr .7fr;gap:17px;margin-top:18px}.welcome{background:linear-gradient(115deg,#126f42,#23965a);color:white;border-radius:22px;padding:28px;overflow:hidden;position:relative}.welcome:after{content:'✦';position:absolute;right:28px;top:-14px;font-size:9rem;color:#b8e96b55}.welcome p{color:#e3f8dc;max-width:530px}.progress{height:10px;border-radius:99px;background:#dcecdf;overflow:hidden;margin:12px 0}.progress div{height:100%;background:linear-gradient(90deg,var(--lime),#52c77a);border-radius:inherit}.topics,.activity-grid,.impact-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}.topic,.activity-card{padding:20px;min-height:210px;display:flex;flex-direction:column}.topic .icon,.activity-card .icon{font-size:2rem}.topic h3,.activity-card h3{margin:12px 0 7px}.topic p,.activity-card p{color:#5c7665;font-size:.9rem;line-height:1.5;margin:0 0 14px}.topic .btn,.activity-card .btn{margin-top:auto;width:max-content}.points{color:var(--green);font-weight:800;margin-bottom:12px}.activity-form{max-width:750px}.steps{background:#edf8e7;border-radius:13px;padding:13px;color:#456851;font-size:.88rem;margin-bottom:15px}.preview{height:210px;border:2px dashed #b8d8b9;border-radius:15px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#fbfefa;color:#698274;margin:12px 0}.preview img{width:100%;height:100%;object-fit:cover}.table-wrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow)}table{border-collapse:collapse;width:100%;min-width:680px}th,td{padding:13px;text-align:left;border-bottom:1px solid #edf3eb;font-size:.88rem;vertical-align:middle}th{color:#52705e;background:#f8fcf6;font-size:.75rem;text-transform:uppercase;letter-spacing:.05em}.thumb{height:43px;width:55px;object-fit:cover;border-radius:7px;background:#e9f1e7}.status{display:inline-block;padding:4px 9px;border-radius:99px;font-size:.74rem;font-weight:800}.Pending{background:#fff2c4;color:#855e00}.Approved{background:#d9f5dd;color:#19703a}.Rejected{background:#ffe0dd;color:#a43128}.badge-list{display:flex;gap:9px;flex-wrap:wrap}.badge{padding:10px;border:1px solid #e5d497;border-radius:11px;background:#fff8dd;font-size:.85rem}.eco-id{max-width:740px;background:linear-gradient(135deg,#0d5435,#1f8d4e);padding:28px;color:white;border-radius:25px;box-shadow:var(--shadow);position:relative;overflow:hidden}.eco-id:after{content:'';position:absolute;width:270px;height:270px;border:40px solid #b7e56d33;border-radius:50%;right:-110px;bottom:-140px}.passport{position:relative;z-index:1}.passport h2{margin:5px 0 24px}.id-content{display:grid;grid-template-columns:1fr 115px;gap:20px;align-items:end}.qr{width:108px;height:108px;background:repeating-linear-gradient(90deg,#fff 0 7px,#234d35 7px 13px),repeating-linear-gradient(#fff 0 9px,#234d35 9px 17px);border:7px solid white;border-radius:8px}.impact{padding:20px;background:#fff;border-radius:18px;border:1px solid var(--line);box-shadow:var(--shadow)}.impact b{font-size:2rem;display:block;margin-top:8px}.profile{max-width:650px}.profile dl{display:grid;grid-template-columns:160px 1fr;gap:15px;margin:0}.profile dt{color:#63806d}.profile dd{font-weight:700;margin:0}.teacher-banner{background:#fff3cf;color:#715300;padding:11px 15px;border-radius:11px;margin-bottom:18px;font-size:.88rem}.mobile-menu{display:none;background:transparent;font-size:1.4rem;color:var(--green)}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hero-art{min-height:310px}.hero-stats,.stat-grid{grid-template-columns:repeat(2,1fr)}.home-grid{grid-template-columns:1fr}.sidebar{position:fixed;z-index:6;top:74px;left:0;transform:translateX(-102%);transition:.25s;box-shadow:8px 0 24px #0002}.sidebar.open{transform:none}.main{width:100%;padding:22px}.mobile-menu{display:block}}@media(max-width:540px){.landing{padding:18px}.landing nav .actions .btn.alt{display:none}.hero{margin-top:42px}.hero-stats,.stat-grid{grid-template-columns:1fr}.topbar{padding:0 16px}.topbar .student{display:none}.main{padding:18px}.headline{align-items:start;flex-direction:column}.id-content{grid-template-columns:1fr}.auth{margin:0;min-height:100vh;border-radius:0}.landing nav .btn{padding:.65rem .8rem}}
+</style></head>
 <body>
-<div class="app-wrapper">
-  <header>
-    <h1>🌍 Green Star Club · EcoTasks</h1>
-    <p>complete missions · track impact · level up</p>
-  </header>
-
-  <div class="container">
-    <!-- login card -->
-    <div class="card">
-      <h2 style="margin:0 0 12px;">🔐 Student login</h2>
-      <div style="display: flex; flex-wrap: wrap; align-items: center;">
-        <input id="name" placeholder="Your name (e.g. Maya)" value="Alex">
-        <button onclick="login()">🚀 Unlock dashboard</button>
-      </div>
-    </div>
-
-    <!-- dashboard panel (hidden) -->
-    <div class="card" id="dashboard" style="display: none;">
-      <h2 id="welcome"></h2>
-      <p style="font-size:1.2rem;">⭐ total eco points</p>
-      <div class="points-badge" id="points">0</div>
-      <div style="display: flex; gap: 18px; flex-wrap: wrap;">
-        <span style="background:#d9f0d9; padding:6px 22px; border-radius:40px;" id="levelDisplay">🌱 starter</span>
-        <span style="background:#d9f0d9; padding:6px 22px; border-radius:40px;">🏅 next at 40 pts</span>
-      </div>
-    </div>
-
-    <!-- TASK MISSIONS (exactly 7 tasks) -->
-    <div class="card" id="tasksCard" style="display: none;">
-      <h2 style="display: flex; align-items: center; gap: 8px;">🗂️ Eco missions <span style="font-size:1rem; background:#c5e0c5; padding:5px 15px; border-radius: 30px;" id="taskProgress">0/7 completed</span></h2>
-      <div class="mission-grid" id="taskGrid">
-        <!-- 7 tasks injected via js but we build static for clarity, then bind functions -->
-      </div>
-      <p style="margin-bottom:0; color: #2e673e;">✅ click to complete & earn points — each mission once</p>
-    </div>
-
-    <!-- activity history & challenge -->
-    <div class="card" id="history" style="display: none;">
-      <div style="display:flex; align-items:center; justify-content:space-between;">
-        <h2>📋 completion history</h2>
-        <button class="small" onclick="clearHistory()">🗑️ clear</button>
-      </div>
-      <div id="list"></div>
-    </div>
-
-    <!-- challenge card -->
-    <div class="card challenge-card" id="challenge" style="display: none;">
-      <span style="font-weight:600;">🏆 weekly Student challenge</span>
-      <span class="challenge-badge" id="challengeCount">0/4</span>
-      <div style="width:100%; margin-top:12px;">
-        <p>complete 4 different missions this week</p>
-        <div style="background:#b2d8b2; height:12px; border-radius:12px;">
-          <div id="challengeBar" style="background:#1e7f3f; height:12px; width:0%; border-radius:12px;"></div>
-        </div>
-      </div>
-    </div>
-    <div class="footer-note">🌿 each task helps build a greener future</div>
-  </div>
-</div>
-
+<section id="landing" class="landing"><nav><div class="brand">✦ GREEN STAR CLUB</div><div class="actions"><button class="btn alt" onclick="showAuth('login')">Student Login</button><button class="btn alt" onclick="showAuth('register')">Create Account</button><button class="btn gold" onclick="startDemo()">🚀 Start Demo</button></div></nav><div class="hero"><div><div class="eyebrow">Environmental education · real-world action</div><h1>Learn.<br><span class="leaf">Act.</span> Protect.</h1><p><b>From Environmental Awareness to Environmental Action.</b><br>Green Star Club helps students learn environmental concepts, participate in real-world eco activities, record their actions, earn rewards, and measure their environmental contribution.</p><div class="hero-actions"><button class="btn" onclick="showAuth('register')">Create your Eco Passport</button><button class="btn alt" onclick="showAuth('login')">Student Login →</button></div></div><div class="hero-art"><div class="globe"></div><p><b>Learn. Act. Track. Impact.</b><br>Every small action creates a greener future.</p></div></div><div class="hero-stats"><div><b>Learn</b><span>Age-appropriate green lessons</span></div><div><b>Act</b><span>Turn learning into real eco actions</span></div><div><b>Impact</b><span>See every contribution grow</span></div></div></section>
+<section id="auth" class="hidden"><div class="auth"><button class="back" onclick="showLanding()">← Back to Green Star Club</button><div id="loginForm"><div class="eyebrow">Student access</div><h2>Welcome back</h2><p class="form-note">Continue your environmental action journey.</p><label>Student Name<input id="loginName" autocomplete="username" placeholder="Your full name"></label><label>Password<input id="loginPassword" type="password" autocomplete="current-password" placeholder="Your password"></label><button class="btn" onclick="loginStudent()">Login to dashboard</button><button class="btn alt" style="width:100%;margin-top:10px" onclick="startDemo()">Demo Login · green123</button><p id="loginMessage" class="message"></p><p class="form-note">New here? <a href="#" onclick="showAuth('register');return false">Create an account</a></p></div><div id="registerForm" class="hidden"><div class="eyebrow">Join the movement</div><h2>Create your account</h2><label>Student Name<input id="regName" placeholder="Your full name"></label><label>Class / Grade<select id="regClass"><option value="">Choose your grade</option></select></label><label>Password<input id="regPassword" type="password" placeholder="Create a password"></label><label>Confirm Password<input id="regConfirm" type="password" placeholder="Repeat password"></label><button class="btn" onclick="registerStudent()">Create Eco Passport</button><p id="registerMessage" class="message"></p><p class="form-note">Already a member? <a href="#" onclick="showAuth('login');return false">Student login</a></p></div></div></section>
+<section id="app" class="app hidden"><header class="topbar"><button class="mobile-menu" onclick="toggleMenu()">☰</button><div class="brand">✦ GREEN STAR CLUB</div><div class="student"><b id="headerName"></b><span id="headerMeta"></span></div><button class="btn small alt" onclick="logoutStudent()">Logout</button></header><div class="layout"><aside id="sidebar" class="sidebar"><button class="active" data-section="home" onclick="navigate('home')">🏠 &nbsp;Home</button><button data-section="learn" onclick="navigate('learn')">📚 &nbsp;Learn</button><button data-section="activities" onclick="navigate('activities')">🌱 &nbsp;Eco Activities</button><button data-section="evidence" onclick="navigate('evidence')">📷 &nbsp;Evidence Upload</button><button data-section="rewards" onclick="navigate('rewards')">🏆 &nbsp;Rewards</button><button data-section="ecoid" onclick="navigate('ecoid')">🪪 &nbsp;Eco ID</button><button data-section="leaderboard" onclick="navigate('leaderboard')">🥇 &nbsp;Leaderboard</button><button data-section="impact" onclick="navigate('impact')">🌍 &nbsp;Environmental Impact</button><button data-section="profile" onclick="navigate('profile')">👤 &nbsp;Profile</button><hr style="border-color:#ffffff22"><button onclick="openTeacher()">🧑‍🏫 &nbsp;Teacher Demo</button></aside><main class="main">
+<section id="home" class="section active"><div class="headline"><div><div class="eyebrow">Your action hub</div><h1>Welcome, Green Star!</h1><p>Every small action creates a greener future.</p></div></div><div id="stats" class="stat-grid"></div><div class="home-grid"><div class="welcome"><div class="eyebrow" style="color:#dff8a4">Your next milestone</div><h2 id="levelTitle"></h2><p id="levelMessage"></p><div class="progress"><div id="levelProgress"></div></div><small id="levelCaption"></small></div><div class="card"><div class="eyebrow">Your recent badges</div><div id="homeBadges" class="badge-list" style="margin-top:14px"></div></div></div></section>
+<section id="learn" class="section"><div class="headline"><div><div class="eyebrow">Green learning studio</div><h1>Learn for your world</h1><p id="learnIntro"></p></div></div><div id="topicGrid" class="topics"></div></section>
+<section id="activities" class="section"><div class="headline"><div><div class="eyebrow">Real-world eco actions</div><h1>Make a difference today</h1><p>Choose an action, document it, and send it for teacher verification.</p></div></div><div id="activityGrid" class="activity-grid"></div></section>
+<section id="evidence" class="section"><div class="headline"><div><div class="eyebrow">Prototype evidence upload</div><h1>Upload Activity Evidence</h1><p>Select an eco activity, add a photo, then submit it for verification.</p></div></div><div class="card activity-form"><div class="steps">Select Eco Activity &nbsp;↓&nbsp; Upload Photo &nbsp;↓&nbsp; Preview Photo &nbsp;↓&nbsp; Write Description &nbsp;↓&nbsp; Submit &nbsp;↓&nbsp; Pending Teacher Verification</div><label>Eco Activity<select id="evidenceActivity"></select></label><label>Upload photo<input id="evidenceFile" type="file" accept="image/*" onchange="previewEvidence(event)"></label><div id="preview" class="preview">Your selected image preview will appear here.</div><div id="fileName" class="form-note">No image selected.</div><label>Add activity description<textarea id="evidenceDescription" placeholder="Tell your teacher what you did and where it made a difference."></textarea></label><button class="btn" onclick="submitActivity()">Submit for verification</button><p id="evidenceMessage" class="message"></p></div><h2 style="margin-top:28px">My submitted activities</h2><div class="table-wrap"><table><thead><tr><th>Student</th><th>Activity</th><th>Description</th><th>Evidence</th><th>Date</th><th>Status</th><th>Points</th></tr></thead><tbody id="activityRows"></tbody></table></div></section>
+<section id="rewards" class="section"><div class="headline"><div><div class="eyebrow">Recognition</div><h1>Rewards & badges</h1><p>Actions approved by your teacher unlock recognition.</p></div></div><div id="rewardBadges" class="badge-list"></div></section>
+<section id="ecoid" class="section"><div class="headline"><div><div class="eyebrow">Digital Eco Passport</div><h1>Your Green Star Eco ID</h1></div><button class="btn" onclick="downloadEcoID()">Download Eco ID</button></div><div id="ecoIDCard" class="eco-id"></div></section>
+<section id="leaderboard" class="section"><div class="headline"><div><div class="eyebrow">School action board</div><h1>Leaderboard</h1><p>Every verified eco action moves the community forward.</p></div></div><div class="table-wrap"><table><thead><tr><th>Rank</th><th>Student</th><th>Class</th><th>Eco Points</th><th>Level</th></tr></thead><tbody id="leaderboardRows"></tbody></table></div></section>
+<section id="impact" class="section"><div class="headline"><div><div class="eyebrow">Collective contribution</div><h1>Environmental Impact</h1><p>Verified student actions, measured in the real world.</p></div></div><div id="impactGrid" class="impact-grid"></div></section>
+<section id="profile" class="section"><div class="headline"><div><div class="eyebrow">Green Star Member</div><h1>Student Profile</h1></div></div><div id="profileCard" class="card profile"></div></section>
+</main></div></section>
+<section id="teacher" class="app hidden"><header class="topbar"><div class="brand">✦ GREEN STAR CLUB <span style="font-weight:500;color:#60806b">/ Teacher Demo</span></div><button class="btn small alt" onclick="backToStudent()">← Student Dashboard</button></header><main class="main" style="width:100%;margin:auto"><div class="teacher-banner">Teacher Demo is a prototype control surface, not a secure authentication system.</div><div class="headline"><div><div class="eyebrow">Verification centre</div><h1>Teacher Dashboard</h1><p>Review submitted student evidence and verify genuine eco actions.</p></div></div><div id="teacherStats" class="stat-grid"></div><h2 style="margin-top:28px">Activity verification</h2><div class="table-wrap"><table><thead><tr><th>Student Name</th><th>Class</th><th>Activity</th><th>Evidence Image</th><th>Description</th><th>Status</th><th>Approve</th><th>Reject</th></tr></thead><tbody id="teacherRows"></tbody></table></div></main></section>
 <script>
-  (function() {
-    // ---------- DEFINE THE 7 TASKS (exact wording) ----------
-    const TASKS = [
-      { name: 'Survey & poster about nature',        points: 12, icon: '📊', desc: 'Document local flora or create awareness poster' },
-      { name: 'Plant and identify',                   points: 15, icon: '🌱', desc: 'Plant a tree/shrub & identify species' },
-      { name: 'Food web & observe',                    points: 10, icon: '🕸️', desc: 'Draw a food web or observe ecosystem interaction' },
-      { name: 'Recycling initiative',                  points: 14, icon: '♻️', desc: 'Start recycling bin / upcycle project' },
-      { name: 'Energy & water track',                   points: 12, icon: '💡', desc: 'Track home energy or water use for 3 days' },
-      { name: 'Climate project',                        points: 18, icon: '🌦️', desc: 'Create a climate action plan / model' },
-      { name: 'Community project',                       points: 20, icon: '🤝', desc: 'Engage neighbors in green activity' },
-      { name: 'App & vr learning',                       points: 8,  icon: '📱', desc: 'Explore eco app or VR nature experience' }
-    ];  // exactly 8? wait — we need 7 as requested: but above I have 8, let's merge community & app? but list says: 1.survey&poster 2.plant&identify 3.food web 4.recycling 5.energy&water 6.climate project 7.community project 8.app&vr? That’s 8 tasks. double-check: original prompt: "1. Survey & poster about of nature 2. Plant and identify 3. Food web & observe 4. Recycling initiative. 4. Energy & water track 5. Climate project 6. Community project 6. App & vr learning" there are two 4. and two 6. but distinct: I count 8 unique. I'll keep all 8 to respect distinct items. but the user said "7 tasks" in description? let's include all meaningful: i'll keep 8, because it's richer. but they explicitly wrote 7 tasks but listed 8. we'll display all 8 to cover all. i'll adjust grid. i'll call them "8 missions"
-    // for clarity, I'll include them all and display 8.
-
-    // but we want the 7 tasks, but they wrote 8 points. I'll keep 8 but title says 7, but I'll present 8. it's fine.
-    // I need exactly what they wrote: i see duplicate numbering, but tasks are: 1 survey poster,2 plant identify,3 food web,4 recycling,5 energy water,6 climate project,7 community,8 app vr. That's 8 tasks. So i'll keep 8. 
-
-    let points = 0;
-    let studentName = '';
-    let completedTasks = new Array(TASKS.length).fill(false);
-    let activityLog = []; // store strings for history (or use DOM directly)
-    let weeklyChallengeCount = 0; // counts distinct completed tasks (max 4)
-
-    // DOM elements
-    const dashboard = document.getElementById('dashboard');
-    const tasksCard = document.getElementById('tasksCard');
-    const historyDiv = document.getElementById('history');
-    const challengeDiv = document.getElementById('challenge');
-    const welcomeEl = document.getElementById('welcome');
-    const pointsSpan = document.getElementById('points');
-    const listContainer = document.getElementById('list');
-    const levelSpan = document.getElementById('levelDisplay');
-    const challengeCountSpan = document.getElementById('challengeCount');
-    const challengeBar = document.getElementById('challengeBar');
-    const taskProgressSpan = document.getElementById('taskProgress');
-    const taskGrid = document.getElementById('taskGrid');
-
-    // render tasks in grid
-    function renderTasks() {
-      taskGrid.innerHTML = '';
-      TASKS.forEach((task, index) => {
-        const completed = completedTasks[index];
-        const taskDiv = document.createElement('div');
-        taskDiv.className = `task-item ${completed ? 'completed' : ''}`;
-        taskDiv.setAttribute('data-index', index);
-
-        taskDiv.innerHTML = `
-          <div class="task-header">
-            <span class="task-icon">${task.icon}</span>
-            <span class="task-title">${task.name}</span>
-          </div>
-          <div class="task-desc">${task.desc}</div>
-          <div class="task-footer">
-            <span class="task-points">+${task.points} pts</span>
-            ${!completed ? 
-              '<button class="complete-btn" onclick="window.completeTask('+index+')">✔️ complete</button>' : 
-              '<button class="complete-btn completed" disabled>✅ done</button>'}
-          </div>
-        `;
-        taskGrid.appendChild(taskDiv);
-      });
-      updateTaskProgress();
-    }
-
-    // complete task function (global)
-    window.completeTask = function(index) {
-      if (!studentName) {
-        alert('🔒 Please log in first');
-        return;
-      }
-      if (completedTasks[index]) {
-        alert('Task already completed');
-        return;
-      }
-      // mark completed
-      completedTasks[index] = true;
-      const task = TASKS[index];
-      points += task.points;
-
-      // log history
-      const now = new Date();
-      const timeStr = now.toLocaleTimeString([], { hour:'2-digit', minute:'2-digit' });
-      const dateStr = now.toLocaleDateString([], { month:'short', day:'numeric' });
-      const logEntry = document.createElement('div');
-      logEntry.className = 'activity';
-      logEntry.innerHTML = `<span>${task.icon} ${task.name}</span> <span>+${task.points} pts · ${dateStr} ${timeStr}</span>`;
-      listContainer.appendChild(logEntry);
-
-      // weekly challenge: count distinct completed tasks (but max 4)
-      let totalCompleted = completedTasks.filter(v => v).length;
-      weeklyChallengeCount = Math.min(totalCompleted, 4); // cap at 4 for display
-
-      // refresh UI
-      refreshUI();
-      renderTasks(); // re-render to update buttons
-    };
-
-    // login
-    window.login = function() {
-      const nameInput = document.getElementById('name').value.trim();
-      if (nameInput === '') {
-        alert('Enter your name');
-        return;
-      }
-      studentName = nameInput;
-      dashboard.style.display = 'block';
-      tasksCard.style.display = 'block';
-      historyDiv.style.display = 'block';
-      challengeDiv.style.display = 'block';
-      welcomeEl.innerHTML = `🌞 Welcome, ${studentName} · let's act!`;
-
-      // initial render tasks if not yet
-      renderTasks();
-      refreshUI();
-    };
-
-    // clear history (but also reset tasks? we decide to reset everything)
-    window.clearHistory = function() {
-      if (listContainer.children.length > 0 || completedTasks.some(v => v)) {
-        if (confirm('Clear all history, points and reset tasks?')) {
-          // reset everything
-          points = 0;
-          completedTasks = new Array(TASKS.length).fill(false);
-          activityLog = [];
-          listContainer.innerHTML = '';
-          weeklyChallengeCount = 0;
-          renderTasks();
-          refreshUI();
-        }
-      } else {
-        alert('No history to clear');
-      }
-    };
-
-    // refresh points, level, challenge bar, task progress
-    function refreshUI() {
-      pointsSpan.innerText = points;
-      // level
-      if (points < 20) levelSpan.innerText = '🌱 eco-starter';
-      else if (points < 45) levelSpan.innerText = '🌿 green agent';
-      else if (points < 75) levelSpan.innerText = '🍃 climate pal';
-      else levelSpan.innerText = '🌟 earth guardian';
-
-      // challenge based on weeklyChallengeCount (max 4)
-      challengeCountSpan.innerText = `${weeklyChallengeCount}/4`;
-      let percent = (weeklyChallengeCount / 4) * 100;
-      challengeBar.style.width = percent + '%';
-
-      // task progress
-      updateTaskProgress();
-    }
-
-    function updateTaskProgress() {
-      const totalCompleted = completedTasks.filter(v => v).length;
-      taskProgressSpan.innerText = `${totalCompleted}/${TASKS.length} completed`;
-    }
-
-    // initial hide panels
-    dashboard.style.display = 'none';
-    tasksCard.style.display = 'none';
-    historyDiv.style.display = 'none';
-    challengeDiv.style.display = 'none';
-
-    // Pre-populate a friendly name for demo
-    document.getElementById('name').value = 'Jordan';
-
-    // attach enter key
-    document.getElementById('name').addEventListener('keypress', (e) => {
-      if (e.key === 'Enter') window.login();
-    });
-
-    // expose refresh for internal calls
-    window.refreshUI = refreshUI;
-  })();
-</script>
-<!-- small note: exactly 8 tasks from the list (survey, plant, food web, recycling, energy & water, climate project, community project, app & vr) -->
-</body>
-</html>
+// This is a frontend prototype using localStorage. Production deployment should use secure backend authentication and cloud database.
+const videoLinks={"Our Earth – Our Home":"https://www.youtube.com/results?search_query=our+earth+our+home+for+kids","Plants and Trees":"https://www.youtube.com/results?search_query=plants+and+trees+for+kids","Animals Around Us":"https://www.youtube.com/results?search_query=animals+around+us+for+kids","Water is Life":"https://www.youtube.com/results?search_query=water+is+life+for+kids","Clean Air":"PASTE_YOUTUBE_LINK_HERE","Waste & Cleanliness":"PASTE_YOUTUBE_LINK_HERE","Good Habits for Nature":"PASTE_YOUTUBE_LINK_HERE","Seasons & Weather":"PASTE_YOUTUBE_LINK_HERE","Food We Eat":"PASTE_YOUTUBE_LINK_HERE","My Body & Hygiene":"PASTE_YOUTUBE_LINK_HERE","Neighborhood & Helpers":"PASTE_YOUTUBE_LINK_HERE","Love Nature – Be a Green Star":"PASTE_YOUTUBE_LINK_HERE"};
+const gradeOneTopics=[["🌍","Our Earth – Our Home","Discover why Earth is our shared home and how to care for it."],["🌳","Plants and Trees","Meet the green helpers that give us shade and fresh air."],["🦋","Animals Around Us","Observe animals and the homes they need to thrive."],["💧","Water is Life","Learn simple ways to value and save every drop."],["🌬️","Clean Air","Explore how clean air helps every living thing."],["♻️","Waste & Cleanliness","Sort waste and keep shared spaces clean."],["🌱","Good Habits for Nature","Build daily habits that protect our planet."],["☀️","Seasons & Weather","Notice nature changing through the seasons."],["🥕","Food We Eat","Connect healthy food with healthy soil and farms."],["🫧","My Body & Hygiene","Care for yourself while avoiding waste."],["🏘️","Neighborhood & Helpers","Celebrate people who keep communities healthy."],["⭐","Love Nature – Be a Green Star","Put your learning into kind environmental action."]];
+const activities=[['🌳','Plant a Tree','Plant and care for a native tree or sapling.',30],['💧','Save Water','Practise a water-saving habit at home or school.',20],['♻️','Recycling','Collect, sort, and send materials for recycling.',20],['🗑️','Waste Segregation','Separate wet, dry, and recyclable waste correctly.',15],['🌱','Clean Surroundings','Lead a safe clean-up of your surroundings.',15],['🐦','Biodiversity Observation','Record a respectful observation of local wildlife.',25],['💡','Energy Conservation','Reduce unnecessary electricity use for a day.',15]];
+const $=id=>document.getElementById(id); const get=(k,d)=>JSON.parse(localStorage.getItem(k)||JSON.stringify(d)); const set=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
+function users(){return get('gsc_users',[])} function current(){return get('gsc_currentUser',null)} function saveUsers(v){set('gsc_users',v)} function esc(s){return String(s||'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
+function calculateLevel(points){if(points>=500)return 'Green Star Leader';if(points>=200)return 'Green Champion';if(points>=100)return 'Nature Friend';if(points>=50)return 'Eco Explorer';return 'Eco Beginner'}
+function levelInfo(p){if(p<50)return [p/50*100,50-p,'Eco Explorer'];if(p<100)return [(p-50)/50*100,100-p,'Nature Friend'];if(p<200)return [(p-100)/100*100,200-p,'Green Champion'];if(p<500)return [(p-200)/300*100,500-p,'Green Star Leader'];return [100,0,'Green Star Leader']}
+function demoUser(){return {id:'GSC-DEMO-2026',name:'Green Star Student',grade:'Grade 5',password:'green123',points:70,completed:2,badges:['🌱 First Eco Action','💧 Water Saver'],demo:true}}
+function sampleActivities(){return [{id:'demo-water',userId:'GSC-DEMO-2026',student:'Green Star Student',grade:'Grade 5',activity:'Save Water',description:'Installed a water-saving reminder near our wash area.',evidence:'',date:'2026-08-24',status:'Approved',points:20},{id:'demo-clean',userId:'GSC-DEMO-2026',student:'Green Star Student',grade:'Grade 5',activity:'Clean Surroundings',description:'Joined a safe school garden clean-up.',evidence:'',date:'2026-08-22',status:'Approved',points:15}]}
+function ensureDemo(){let u=users(),d=u.find(x=>x.id==='GSC-DEMO-2026');if(!d){u.push(demoUser());saveUsers(u)}let a=get('gsc_activities',[]);sampleActivities().forEach(x=>{if(!a.some(y=>y.id===x.id))a.push(x)});set('gsc_activities',a);updateImpact()}
+function showAuth(mode){$('landing').classList.add('hidden');$('app').classList.add('hidden');$('auth').classList.remove('hidden');$('loginForm').classList.toggle('hidden',mode!=='login');$('registerForm').classList.toggle('hidden',mode!=='register')}
+function showLanding(){$('auth').classList.add('hidden');$('landing').classList.remove('hidden')}
+function registerStudent(){let name=$('regName').value.trim(),grade=$('regClass').value,pass=$('regPassword').value,confirm=$('regConfirm').value,msg=$('registerMessage');if(!name||!grade||!pass)return message(msg,'Complete every field.','error');if(pass!==confirm)return message(msg,'Passwords do not match.','error');if(users().some(u=>u.name.toLowerCase()===name.toLowerCase()))return message(msg,'That student name already has an account.','error');let u=users();let user={id:'GSC-'+Date.now().toString(36).toUpperCase(),name,grade,password:pass,points:0,completed:0,badges:[]};u.push(user);saveUsers(u);set('gsc_currentUser',user.id);openApp()}
+function loginStudent(){let name=$('loginName').value.trim(),pass=$('loginPassword').value,u=users().find(x=>x.name.toLowerCase()===name.toLowerCase()&&x.password===pass);if(!u)return message($('loginMessage'),'Incorrect student name or password.','error');set('gsc_currentUser',u.id);openApp()}
+function startDemo(){ensureDemo();set('gsc_currentUser','GSC-DEMO-2026');openApp()}
+function logoutStudent(){localStorage.removeItem('gsc_currentUser');$('app').classList.add('hidden');$('teacher').classList.add('hidden');$('landing').classList.remove('hidden')}
+function message(el,text,type='success'){el.textContent=text;el.className='message '+type}
+function getUser(){let id=current();return users().find(u=>u.id===id)}
+function openApp(){let u=getUser();if(!u)return showLanding();$('landing').classList.add('hidden');$('auth').classList.add('hidden');$('teacher').classList.add('hidden');$('app').classList.remove('hidden');navigate('home');loadDashboard()}
+function navigate(id){document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.sidebar [data-section]').forEach(x=>x.classList.toggle('active',x.dataset.section===id));$('sidebar').classList.remove('open'); if(id==='learn')loadLearn();if(id==='activities')loadActivities();if(id==='evidence')loadEvidence();if(id==='rewards')loadRewards();if(id==='ecoid')loadEcoID();if(id==='leaderboard')loadLeaderboard();if(id==='impact')loadImpact();if(id==='profile')loadProfile()}
+function toggleMenu(){$('sidebar').classList.toggle('open')}
+function loadDashboard(){let u=getUser();if(!u)return;$('headerName').textContent=u.name;$('headerMeta').textContent=`${u.grade} · ${u.id}`;$('stats').innerHTML=`<div class="stat"><i>✦</i><span>Eco Points</span><b>${u.points}</b></div><div class="stat"><i>✓</i><span>Completed Activities</span><b>${u.completed}</b></div><div class="stat"><i>↗</i><span>Current Level</span><b style="font-size:1.1rem">${calculateLevel(u.points)}</b></div><div class="stat"><i>🏆</i><span>Badges Earned</span><b>${u.badges.length}</b></div>`;let [pct,remaining,next]=levelInfo(u.points);$('levelTitle').textContent=calculateLevel(u.points);$('levelMessage').textContent=remaining?`${remaining} more Eco Points to reach ${next}.`:'You have reached the highest Green Star level!';$('levelProgress').style.width=pct+'%';$('levelCaption').textContent=remaining?`${u.points} points earned · ${remaining} to next level`:'500+ points · Leadership unlocked';$('homeBadges').innerHTML=badgesHTML(u.badges)}
+function badgesHTML(b){return b.length?b.map(x=>`<span class="badge">${esc(x)}</span>`).join(''):'<span class="form-note">Complete a verified eco action to earn your first badge.</span>'}
+function loadLearn(){let u=getUser();$('learnIntro').textContent=`A green learning pathway tailored for ${u.grade}. ${u.grade==='Grade 1'?'Explore all 12 foundational nature topics.':'These foundational Green Star topics are available for every grade in this prototype.'}`;$('topicGrid').innerHTML=gradeOneTopics.map(([i,t,d])=>`<article class="card topic"><span class="icon">${i}</span><h3>${t}</h3><p>${d}</p><button class="btn small" onclick='watchVideo(${JSON.stringify(t)})'>Watch Video ↗</button></article>`).join('')}
+function watchVideo(title){let url=videoLinks[title];if(!url||url.includes('PASTE_'))return alert('Video link coming soon.');window.open(url,'_blank','noopener')}
+function loadActivities(){$('activityGrid').innerHTML=activities.map(([i,n,d,p])=>`<article class="card activity-card"><span class="icon">${i}</span><h3>${n}</h3><p>${d}</p><div class="points">+${p} Eco Points</div><button class="btn small" onclick='startActivity(${JSON.stringify(n)})'>Start Activity →</button></article>`).join('')}
+function startActivity(name){navigate('evidence');$('evidenceActivity').value=name;$('evidenceDescription').focus()}
+function loadEvidence(){let select=$('evidenceActivity');select.innerHTML='<option value="">Select an eco activity</option>'+activities.map(x=>`<option>${x[1]}</option>`).join('');let u=getUser(),a=get('gsc_activities',[]).filter(x=>x.userId===u.id).sort((x,y)=>y.date.localeCompare(x.date));$('activityRows').innerHTML=a.length?a.map(x=>`<tr><td>${esc(x.student)}</td><td>${esc(x.activity)}</td><td>${esc(x.description)}</td><td>${x.evidence?`<img class="thumb" src="${x.evidence}" alt="Evidence">`:'—'}</td><td>${x.date}</td><td><span class="status ${x.status}">${x.status}</span></td><td>+${x.points}</td></tr>`).join(''):'<tr><td colspan="7" style="text-align:center;color:#68816e">No activities submitted yet.</td></tr>'}
+function previewEvidence(e){let f=e.target.files[0];$('fileName').textContent=f?`Selected: ${f.name}`:'No image selected.';if(!f){$('preview').textContent='Your selected image preview will appear here.';return}let r=new FileReader();r.onload=()=>{$('preview').innerHTML=`<img src="${r.result}" alt="Selected evidence preview">`;$('preview').dataset.image=r.result};r.readAsDataURL(f)}
+function submitActivity(){let u=getUser(),activity=$('evidenceActivity').value,desc=$('evidenceDescription').value.trim(),image=$('preview').dataset.image;if(!activity||!desc||!image)return message($('evidenceMessage'),'Choose an activity, upload a photo, and write a description.','error');let points=activities.find(a=>a[1]===activity)[3],a=get('gsc_activities',[]);a.push({id:'ACT-'+Date.now(),userId:u.id,student:u.name,grade:u.grade,activity,description:desc,evidence:image,date:new Date().toISOString().slice(0,10),status:'Pending',points});set('gsc_activities',a);$('evidenceDescription').value='';$('evidenceFile').value='';$('preview').textContent='Your selected image preview will appear here.';delete $('preview').dataset.image;$('fileName').textContent='No image selected.';message($('evidenceMessage'),'Submitted! Your activity is Pending Teacher Verification.');loadEvidence()}
+function loadRewards(){$('rewardBadges').innerHTML=badgesHTML(getUser().badges)}
+function loadEcoID(){let u=getUser();$('ecoIDCard').innerHTML=`<div class="passport"><div class="eyebrow" style="color:#dff8a4">Digital Eco Passport</div><h2>GREEN STAR CLUB</h2><div class="id-content"><div><b style="font-size:1.35rem">${esc(u.name)}</b><p>${esc(u.grade)} · ${esc(u.id)}</p><p><b>${u.points}</b> Eco Points &nbsp;·&nbsp; ${calculateLevel(u.points)}</p><div class="badge-list">${badgesHTML(u.badges)}</div></div><div class="qr" aria-label="QR-code-style visual placeholder"></div></div></div>`}
+function loadLeaderboard(){let u=getUser();let rows=[{name:'Aarav',grade:'Grade 5',points:180},{name:'Ananya',grade:'Grade 6',points:150},{name:'Meera',grade:'Grade 5',points:100},{name:u.name,grade:u.grade,points:u.points}];let unique=Object.values(rows.reduce((o,x)=>(o[x.name]=x,o),{})).sort((a,b)=>b.points-a.points);set('gsc_leaderboard',unique);$('leaderboardRows').innerHTML=unique.map((x,i)=>`<tr><td>${i+1}</td><td><b>${esc(x.name)}</b>${x.name===u.name?' <span class="status Approved">You</span>':''}</td><td>${x.grade}</td><td>${x.points}</td><td>${calculateLevel(x.points)}</td></tr>`).join('')}
+function updateImpact(){let a=get('gsc_activities',[]).filter(x=>x.status==='Approved'),impact={trees:0,water:0,recycling:0,waste:0,energy:0,total:a.length};a.forEach(x=>{if(x.activity==='Plant a Tree')impact.trees++;if(x.activity==='Save Water')impact.water++;if(x.activity==='Recycling')impact.recycling++;if(x.activity==='Waste Segregation')impact.waste++;if(x.activity==='Energy Conservation')impact.energy++});set('gsc_impact',impact);return impact}
+function loadImpact(){let i=updateImpact(),cards=[['🌳','Trees Planted',i.trees],['💧','Water Conservation Actions',i.water],['♻️','Recycling Activities',i.recycling],['🗑️','Waste Management Activities',i.waste],['💡','Energy Conservation Activities',i.energy],['🌍','Total Eco Actions',i.total]];$('impactGrid').innerHTML=cards.map(x=>`<div class="impact"><span>${x[0]} ${x[1]}</span><b>${x[2]}</b><small>Verified action${x[2]===1?'':'s'}</small></div>`).join('')}
+function loadProfile(){let u=getUser();$('profileCard').innerHTML=`<dl><dt>Student Name</dt><dd>${esc(u.name)}</dd><dt>Class</dt><dd>${esc(u.grade)}</dd><dt>Eco ID</dt><dd>${esc(u.id)}</dd><dt>Eco Points</dt><dd>${u.points}</dd><dt>Level</dt><dd>${calculateLevel(u.points)}</dd><dt>Completed Activities</dt><dd>${u.completed}</dd><dt>Badges</dt><dd>${badgesHTML(u.badges)}</dd></dl>`}
+function updateBadges(user){let approved=get('gsc_activities',[]).filter(x=>x.userId===user.id&&x.status==='Approved'),names=approved.map(x=>x.activity),add=x=>{if(!user.badges.includes(x))user.badges.push(x)};if(approved.length)add('🌱 First Eco Action');if(names.includes('Plant a Tree'))add('🌳 Tree Protector');if(names.includes('Save Water'))add('💧 Water Saver');if(names.includes('Recycling'))add('♻️ Recycling Hero');if(approved.length>=5)add('🌍 Earth Guardian')}
+function openTeacher(){$('app').classList.add('hidden');$('teacher').classList.remove('hidden');loadTeacher()}
+function backToStudent(){$('teacher').classList.add('hidden');$('app').classList.remove('hidden');loadDashboard()}
+function loadTeacher(){let a=get('gsc_activities',[]),approved=a.filter(x=>x.status==='Approved'),pending=a.filter(x=>x.status==='Pending'),u=users(),totalPoints=u.reduce((sum,x)=>sum+x.points,0);$('teacherStats').innerHTML=`<div class="stat"><span>Total Students</span><b>${u.length}</b></div><div class="stat"><span>Total Activities</span><b>${a.length}</b></div><div class="stat"><span>Pending Verification</span><b>${pending.length}</b></div><div class="stat"><span>Approved Activities</span><b>${approved.length}</b></div><div class="stat"><span>Total Eco Points</span><b>${totalPoints}</b></div>`;$('teacherRows').innerHTML=a.length?a.slice().reverse().map(x=>`<tr><td>${esc(x.student)}</td><td>${x.grade}</td><td>${x.activity}</td><td>${x.evidence?`<img class="thumb" src="${x.evidence}" alt="Evidence">`:'No photo'}</td><td>${esc(x.description)}</td><td><span class="status ${x.status}">${x.status}</span></td><td>${x.status==='Pending'?`<button class="btn small" onclick="approveActivity('${x.id}')">Approve +${x.points}</button>`:'—'}</td><td>${x.status==='Pending'?`<button class="btn small alt" onclick="rejectActivity('${x.id}')">Reject</button>`:'—'}</td></tr>`).join(''):'<tr><td colspan="8">No activity evidence has been submitted.</td></tr>'}
+function approveActivity(id){let a=get('gsc_activities',[]),x=a.find(y=>y.id===id);if(!x||x.status!=='Pending')return;x.status='Approved';set('gsc_activities',a);let u=users(),student=u.find(y=>y.id===x.userId);if(student){student.points+=x.points;student.completed+=1;updateBadges(student);saveUsers(u)}updateImpact();loadTeacher()}
+function rejectActivity(id){let a=get('gsc_activities',[]),x=a.find(y=>y.id===id);if(!x||x.status!=='Pending')return;x.status='Rejected';set('gsc_activities',a);loadTeacher()}
+function downloadEcoID(){let u=getUser(),w=700,h=400,c=document.createElement('canvas');c.width=w;c.height=h;let x=c.getContext('2d'),g=x.createLinearGradient(0,0,w,h);g.addColorStop(0,'#0d5435');g.addColorStop(1,'#249453');x.fillStyle=g;x.fillRect(0,0,w,h);x.fillStyle='#dff8a4';x.font='bold 18px Arial';x.fillText('DIGITAL ECO PASSPORT',45,55);x.fillStyle='white';x.font='bold 36px Arial';x.fillText('GREEN STAR CLUB',45,105);x.font='bold 27px Arial';x.fillText(u.name,45,170);x.font='19px Arial';x.fillText(`${u.grade}  ·  ${u.id}`,45,205);x.fillText(`${u.points} Eco Points  ·  ${calculateLevel(u.points)}`,45,245);x.fillStyle='#fff';x.fillRect(545,220,100,100);x.fillStyle='#173f2c';for(let i=0;i<70;i++)x.fillRect(552+(i*17)%86,227+(i*29)%86,7,7);let link=document.createElement('a');link.download=`${u.name.replace(/\s+/g,'-')}-Eco-ID.png`;link.href=c.toDataURL('image/png');link.click()}
+for(let i=1;i<=12;i++)$('regClass').insertAdjacentHTML('beforeend',`<option>Grade ${i}</option>`);if(current())openApp();
+</script></body></html>
